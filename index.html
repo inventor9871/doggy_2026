@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>柯基犬年齡換算</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: "Microsoft JhengHei", sans-serif;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #FFF4E6;
+}
+
+/* 卡片 */
+.card {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+    width: 90%;
+    max-width: 500px;
+    text-align: center;
+}
+
+h1 {
+    color: #F28C38;
+}
+
+/* 日期 + 圖片 */
+.input-row {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.input-row input {
+    flex: 1;
+    padding: 12px;
+    border-radius: 10px;
+    border: 2px solid #FFD8A8;
+    font-size: 16px;
+}
+
+/* 柯基圖片 */
+.corgi-img {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 15px;
+}
+
+/* 按鈕 */
+button {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 50px;
+    background: #F28C38;
+    color: white;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #d97420;
+}
+
+.result {
+    margin-top: 20px;
+    font-size: 18px;
+    color: #5A3A1A;
+}
+
+/* RWD */
+@media (max-width:480px){
+    .input-row{
+        flex-direction: column;
+    }
+
+    .corgi-img{
+        width:120px;
+        height:120px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h1>🐶 柯基犬年齡換算</h1>
+
+    <div class="input-row">
+        <input type="date" id="birthDate">
+        <img class="corgi-img"
+        src="https://images.unsplash.com/photo-1543466835-00a7907e9de1">
+    </div>
+
+    <button onclick="calculateAge()">🐾 計算年齡</button>
+
+    <div class="result">
+        <p>柯基年齡：<span id="dogAge">-</span></p>
+        <p>相當人類年齡：<span id="humanAge">-</span></p>
+    </div>
+</div>
+
+<script>
+function calculateAge() {
+
+    const birthDate = document.getElementById("birthDate").value;
+    if (!birthDate) {
+        alert("請選擇出生日期");
+        return;
+    }
+
+    const birth = new Date(birthDate);
+    const today = new Date();
+
+    const diffTime = today - birth;
+    const dogAge = diffTime / (1000 * 60 * 60 * 24 * 365.25);
+
+    const humanAge = 16 * Math.log(dogAge) + 31;
+
+    document.getElementById("dogAge").innerText =
+        dogAge.toFixed(1) + " 歲";
+
+    document.getElementById("humanAge").innerText =
+        humanAge.toFixed(1) + " 歲";
+}
+</script>
+
+</body>
+</html>
